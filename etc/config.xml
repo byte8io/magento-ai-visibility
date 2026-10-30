@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright © Byte8 Ltd. All rights reserved.
+ * See LICENSE.txt for license details.
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <byte8_ai_visibility>
+            <general>
+                <enabled>1</enabled>
+                <retention_days>90</retention_days>
+            </general>
+            <crawlers>
+                <source>auto</source>
+                <access_log_paths><![CDATA[/var/log/nginx/access.log
+/var/log/apache2/access.log]]></access_log_paths>
+                <cloudflare_zone_id/>
+                <cloudflare_api_token backend_model="Magento\Config\Model\Config\Backend\Encrypted"/>
+            </crawlers>
+            <referrals>
+                <enabled>1</enabled>
+            </referrals>
+        </byte8_ai_visibility>
+    </default>
+</config>

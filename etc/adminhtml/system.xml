@@ -1,0 +1,59 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright © Byte8 Ltd. All rights reserved.
+ * See LICENSE.txt for license details.
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <tab id="byte8" translate="label" sortOrder="400">
+            <label>Byte8</label>
+        </tab>
+        <section id="byte8_ai_visibility" translate="label" type="text" sortOrder="50" showInDefault="1" showInWebsite="0" showInStore="0">
+            <label>AI Visibility</label>
+            <tab>byte8</tab>
+            <resource>Byte8_AiVisibility::config</resource>
+            <group id="general" translate="label" type="text" sortOrder="10" showInDefault="1">
+                <label>General</label>
+                <field id="enabled" translate="label comment" type="select" sortOrder="10" showInDefault="1">
+                    <label>Enabled</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>Records AI crawler visits and AI referral sessions. Everything stays in this database; nothing is sent anywhere.</comment>
+                </field>
+                <field id="retention_days" translate="label" type="text" sortOrder="20" showInDefault="1">
+                    <label>Keep data for (days)</label>
+                    <validate>validate-digits validate-greater-than-zero</validate>
+                </field>
+            </group>
+            <group id="crawlers" translate="label" type="text" sortOrder="20" showInDefault="1">
+                <label>Crawler hits</label>
+                <field id="source" translate="label comment" type="select" sortOrder="10" showInDefault="1">
+                    <label>Data source</label>
+                    <source_model>Byte8\AiVisibility\Model\Config\Source\DataSource</source_model>
+                    <comment><![CDATA[<strong>Auto</strong> uses the first source that works: web server access log, then Cloudflare, then the PHP fallback. The PHP fallback only sees requests that miss the full-page cache, so its numbers are low; the report says which source produced them.]]></comment>
+                </field>
+                <field id="access_log_paths" translate="label comment" type="textarea" sortOrder="20" showInDefault="1">
+                    <label>Access log paths</label>
+                    <comment>One per line. Combined log format (nginx and Apache defaults). Rotated files are read to the end before moving on. The PHP user must be able to read them.</comment>
+                </field>
+                <field id="cloudflare_zone_id" translate="label" type="text" sortOrder="30" showInDefault="1">
+                    <label>Cloudflare zone ID</label>
+                </field>
+                <field id="cloudflare_api_token" translate="label comment" type="obscure" sortOrder="40" showInDefault="1">
+                    <label>Cloudflare API token</label>
+                    <backend_model>Magento\Config\Model\Config\Backend\Encrypted</backend_model>
+                    <comment>Read-only token with Zone › Analytics › Read. Counts cached and uncached crawler requests at the edge.</comment>
+                </field>
+            </group>
+            <group id="referrals" translate="label" type="text" sortOrder="30" showInDefault="1">
+                <label>AI referrals</label>
+                <field id="enabled" translate="label comment" type="select" sortOrder="10" showInDefault="1">
+                    <label>Track visits from AI assistants</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>A small script records the referring assistant (ChatGPT, Perplexity, Copilot, Claude, Gemini…) once per session, and orders placed in that session are attributed to it. No cookies beyond the Magento session.</comment>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

@@ -1,0 +1,64 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright © Byte8 Ltd. All rights reserved.
+ * See LICENSE.txt for license details.
+ */
+-->
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="byte8_ai_crawler_daily" resource="default" engine="innodb" comment="AI crawler hits per day, crawler, page class and status class">
+        <column xsi:type="date" name="day" nullable="false" comment="Day (UTC)"/>
+        <column xsi:type="varchar" name="crawler" nullable="false" length="40" comment="Crawler id from crawlers.json"/>
+        <column xsi:type="varchar" name="page_class" nullable="false" length="16" comment="product|category|cms|feed|robots|llms|media|other"/>
+        <column xsi:type="varchar" name="status_class" nullable="false" length="3" comment="2xx|3xx|4xx|5xx"/>
+        <column xsi:type="varchar" name="source" nullable="false" length="16" comment="access_log|cloudflare|php"/>
+        <column xsi:type="int" name="hits" unsigned="true" nullable="false" default="0" comment="Requests"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="day"/>
+            <column name="crawler"/>
+            <column name="page_class"/>
+            <column name="status_class"/>
+            <column name="source"/>
+        </constraint>
+    </table>
+    <table name="byte8_ai_crawler_url_daily" resource="default" engine="innodb" comment="Top URLs fetched by AI crawlers per day">
+        <column xsi:type="date" name="day" nullable="false" comment="Day (UTC)"/>
+        <column xsi:type="varchar" name="crawler" nullable="false" length="40" comment="Crawler id"/>
+        <column xsi:type="varchar" name="url_path" nullable="false" length="512" comment="Request path"/>
+        <column xsi:type="int" name="hits" unsigned="true" nullable="false" default="0" comment="Requests"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="day"/>
+            <column name="crawler"/>
+            <column name="url_path"/>
+        </constraint>
+    </table>
+    <table name="byte8_ai_referral" resource="default" engine="innodb" comment="Sessions that arrived from an AI assistant">
+        <column xsi:type="int" name="entity_id" unsigned="true" nullable="false" identity="true" comment="ID"/>
+        <column xsi:type="varchar" name="session_hash" nullable="false" length="64" comment="SHA-256 of the session id"/>
+        <column xsi:type="varchar" name="source" nullable="false" length="40" comment="Referrer id from crawlers.json"/>
+        <column xsi:type="varchar" name="referrer" nullable="true" length="512" comment="Referrer URL as sent"/>
+        <column xsi:type="varchar" name="landing_path" nullable="true" length="512" comment="First page path"/>
+        <column xsi:type="smallint" name="store_id" unsigned="true" nullable="false" default="0" comment="Store view"/>
+        <column xsi:type="varchar" name="order_increment_id" nullable="true" length="50" comment="Order placed in this session"/>
+        <column xsi:type="decimal" name="order_grand_total" scale="4" precision="20" nullable="true" comment="Order grand total"/>
+        <column xsi:type="timestamp" name="created_at" on_update="false" nullable="false" default="CURRENT_TIMESTAMP" comment="Created"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="entity_id"/>
+        </constraint>
+        <index referenceId="BYTE8_AI_REFERRAL_SESSION_HASH" indexType="btree">
+            <column name="session_hash"/>
+        </index>
+        <index referenceId="BYTE8_AI_REFERRAL_CREATED_AT" indexType="btree">
+            <column name="created_at"/>
+        </index>
+    </table>
+    <table name="byte8_ai_visibility_state" resource="default" engine="innodb" comment="Incremental read positions per data source">
+        <column xsi:type="varchar" name="state_key" nullable="false" length="255" comment="Source key (file path, cloudflare:zone)"/>
+        <column xsi:type="bigint" name="offset" unsigned="true" nullable="false" default="0" comment="Bytes read"/>
+        <column xsi:type="varchar" name="fingerprint" nullable="true" length="64" comment="Inode or first-line hash to detect rotation"/>
+        <column xsi:type="timestamp" name="updated_at" on_update="true" nullable="false" default="CURRENT_TIMESTAMP" comment="Updated"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="state_key"/>
+        </constraint>
+    </table>
+</schema>

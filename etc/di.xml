@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright © Byte8 Ltd. All rights reserved.
+ * See LICENSE.txt for license details.
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <preference for="Byte8\AiVisibility\Api\VisibilityReportInterface" type="Byte8\AiVisibility\Model\VisibilityReport"/>
+    <preference for="Byte8\AiVisibility\Api\CrawlerRegistryInterface" type="Byte8\AiVisibility\Model\CrawlerRegistry"/>
+</config>

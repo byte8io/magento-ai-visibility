@@ -1,0 +1,211 @@
+{
+  "version": 1,
+  "crawlers": [
+    {
+      "id": "gptbot",
+      "name": "GPTBot",
+      "owner": "OpenAI",
+      "token": "GPTBot",
+      "category": "training",
+      "docs": "https://platform.openai.com/docs/bots"
+    },
+    {
+      "id": "oai-searchbot",
+      "name": "OAI-SearchBot",
+      "owner": "OpenAI",
+      "token": "OAI-SearchBot",
+      "category": "search",
+      "docs": "https://platform.openai.com/docs/bots"
+    },
+    {
+      "id": "chatgpt-user",
+      "name": "ChatGPT-User",
+      "owner": "OpenAI",
+      "token": "ChatGPT-User",
+      "category": "answer_engine",
+      "docs": "https://platform.openai.com/docs/bots"
+    },
+    {
+      "id": "claudebot",
+      "name": "ClaudeBot",
+      "owner": "Anthropic",
+      "token": "ClaudeBot",
+      "category": "training",
+      "docs": "https://support.anthropic.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler"
+    },
+    {
+      "id": "claude-searchbot",
+      "name": "Claude-SearchBot",
+      "owner": "Anthropic",
+      "token": "Claude-SearchBot",
+      "category": "search",
+      "docs": "https://support.anthropic.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler"
+    },
+    {
+      "id": "claude-user",
+      "name": "Claude-User",
+      "owner": "Anthropic",
+      "token": "Claude-User",
+      "category": "answer_engine",
+      "docs": "https://support.anthropic.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler"
+    },
+    {
+      "id": "perplexitybot",
+      "name": "PerplexityBot",
+      "owner": "Perplexity",
+      "token": "PerplexityBot",
+      "category": "search",
+      "docs": "https://docs.perplexity.ai/guides/bots"
+    },
+    {
+      "id": "perplexity-user",
+      "name": "Perplexity-User",
+      "owner": "Perplexity",
+      "token": "Perplexity-User",
+      "category": "answer_engine",
+      "docs": "https://docs.perplexity.ai/guides/bots"
+    },
+    {
+      "id": "googlebot",
+      "name": "Googlebot",
+      "owner": "Google",
+      "token": "Googlebot",
+      "category": "search",
+      "docs": "https://developers.google.com/search/docs/crawling-indexing/overview-google-crawlers"
+    },
+    {
+      "id": "google-extended",
+      "name": "Google-Extended",
+      "owner": "Google",
+      "token": "Google-Extended",
+      "category": "training",
+      "docs": "https://developers.google.com/search/docs/crawling-indexing/google-common-crawlers"
+    },
+    {
+      "id": "bingbot",
+      "name": "Bingbot",
+      "owner": "Microsoft",
+      "token": "Bingbot",
+      "category": "search",
+      "docs": "https://www.bing.com/webmasters/help/which-crawlers-does-bing-use-8c184ec0"
+    },
+    {
+      "id": "applebot-extended",
+      "name": "Applebot-Extended",
+      "owner": "Apple",
+      "token": "Applebot-Extended",
+      "category": "training",
+      "docs": "https://support.apple.com/en-us/119829"
+    },
+    {
+      "id": "meta-externalagent",
+      "name": "Meta-ExternalAgent",
+      "owner": "Meta",
+      "token": "Meta-ExternalAgent",
+      "category": "training",
+      "docs": "https://developers.facebook.com/docs/sharing/webmasters/web-crawlers"
+    },
+    {
+      "id": "amazonbot",
+      "name": "Amazonbot",
+      "owner": "Amazon",
+      "token": "Amazonbot",
+      "category": "answer_engine",
+      "docs": "https://developer.amazon.com/amazonbot"
+    },
+    {
+      "id": "duckassistbot",
+      "name": "DuckAssistBot",
+      "owner": "DuckDuckGo",
+      "token": "DuckAssistBot",
+      "category": "answer_engine",
+      "docs": "https://duckduckgo.com/duckduckgo-help-pages/results/duckassistbot/"
+    },
+    {
+      "id": "ccbot",
+      "name": "CCBot",
+      "owner": "Common Crawl",
+      "token": "CCBot",
+      "category": "training",
+      "docs": "https://commoncrawl.org/ccbot"
+    },
+    {
+      "id": "bytespider",
+      "name": "Bytespider",
+      "owner": "ByteDance",
+      "token": "Bytespider",
+      "category": "training",
+      "docs": "https://www.bytedance.com"
+    }
+  ],
+  "referrers": [
+    {
+      "id": "chatgpt",
+      "name": "ChatGPT",
+      "hosts": [
+        "chatgpt.com",
+        "chat.openai.com"
+      ]
+    },
+    {
+      "id": "perplexity",
+      "name": "Perplexity",
+      "hosts": [
+        "perplexity.ai",
+        "www.perplexity.ai"
+      ]
+    },
+    {
+      "id": "copilot",
+      "name": "Microsoft Copilot",
+      "hosts": [
+        "copilot.microsoft.com",
+        "bing.com/chat"
+      ]
+    },
+    {
+      "id": "claude",
+      "name": "Claude",
+      "hosts": [
+        "claude.ai"
+      ]
+    },
+    {
+      "id": "gemini",
+      "name": "Google Gemini",
+      "hosts": [
+        "gemini.google.com",
+        "bard.google.com"
+      ]
+    },
+    {
+      "id": "you",
+      "name": "You.com",
+      "hosts": [
+        "you.com"
+      ]
+    },
+    {
+      "id": "duckassist",
+      "name": "DuckDuckGo AI",
+      "hosts": [
+        "duckduckgo.com/?q=",
+        "duck.ai"
+      ]
+    },
+    {
+      "id": "meta",
+      "name": "Meta AI",
+      "hosts": [
+        "meta.ai"
+      ]
+    },
+    {
+      "id": "mistral",
+      "name": "Le Chat (Mistral)",
+      "hosts": [
+        "chat.mistral.ai"
+      ]
+    }
+  ]
+}

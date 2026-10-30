@@ -1,0 +1,132 @@
+<?php
+/**
+ * Copyright © Byte8 Ltd. All rights reserved.
+ * See LICENSE.txt for license details.
+ */
+
+declare(strict_types=1);
+
+/** @var Magento\Framework\View\Element\Template $block */
+/** @var Magento\Framework\Escaper $escaper */
+/** @var Byte8\AiVisibility\ViewModel\Report $viewModel */
+$viewModel = $block->getData('view_model');
+$report = $viewModel->getReport();
+$days = $viewModel->getDays();
+$baseUrl = $block->getUrl('byte8ai/report/index');
+?>
+<div class="byte8-ai-visibility">
+    <p>
+        <?= $escaper->escapeHtml(__('Last')) ?>
+        <?php foreach ([7, 30, 90] as $option): ?>
+            <?php if ($option === $days): ?>
+                <strong><?= (int) $option ?></strong>
+            <?php else: ?>
+                <a href="<?= $escaper->escapeUrl($baseUrl . '?days=' . $option) ?>"><?= (int) $option ?></a>
+            <?php endif; ?>
+        <?php endforeach; ?>
+        <?= $escaper->escapeHtml(__('days')) ?>
+        &nbsp;·&nbsp;
+        <?= $escaper->escapeHtml(__('%1 crawler requests', number_format($viewModel->getTotalHits()))) ?>
+        &nbsp;·&nbsp;
+        <?= $escaper->escapeHtml(__('%1 AI referral sessions, %2 orders', $viewModel->getTotalReferralSessions(), $viewModel->getTotalReferralOrders())) ?>
+    </p>
+    <p class="note"><?= $escaper->escapeHtml($report['source_note']) ?></p>
+
+    <h2><?= $escaper->escapeHtml(__('AI crawlers')) ?></h2>
+    <?php if ($report['crawlers'] === []): ?>
+        <p><?= $escaper->escapeHtml(__('No AI crawler visits recorded in this window. If the store is behind Varnish or Cloudflare, point the module at the access log or Cloudflare analytics under Stores › Configuration › Byte8 › AI Visibility.')) ?></p>
+    <?php else: ?>
+        <table class="data-grid">
+            <thead>
+                <tr>
+                    <th class="data-grid-th"><?= $escaper->escapeHtml(__('Crawler')) ?></th>
+                    <th class="data-grid-th"><?= $escaper->escapeHtml(__('Owner')) ?></th>
+                    <th class="data-grid-th"><?= $escaper->escapeHtml(__('Purpose')) ?></th>
+                    <th class="data-grid-th"><?= $escaper->escapeHtml(__('Requests')) ?></th>
+                    <th class="data-grid-th"><?= $escaper->escapeHtml(__('Days seen')) ?></th>
+                    <th class="data-grid-th"><?= $escaper->escapeHtml(__('Last seen')) ?></th>
+                </tr>
+            </thead>
+            <tbody>
+                <?php foreach ($report['crawlers'] as $row): ?>
+                    <tr>
+                        <td><?= $escaper->escapeHtml($row['name']) ?></td>
+                        <td><?= $escaper->escapeHtml($row['owner']) ?></td>
+                        <td><?= $escaper->escapeHtml(str_replace('_', ' ', $row['category'])) ?></td>
+                        <td><?= $escaper->escapeHtml(number_format($row['hits'])) ?></td>
+                        <td><?= (int) $row['days_seen'] ?></td>
+                        <td><?= $escaper->escapeHtml((string) $row['last_seen']) ?></td>
+                    </tr>
+                <?php endforeach; ?>
+            </tbody>
+        </table>
+    <?php endif; ?>
+
+    <?php if ($report['page_classes'] !== []): ?>
+        <h2><?= $escaper->escapeHtml(__('What they read')) ?></h2>
+        <table class="data-grid">
+            <thead>
+                <tr>
+                    <th class="data-grid-th"><?= $escaper->escapeHtml(__('Page type')) ?></th>
+                    <th class="data-grid-th"><?= $escaper->escapeHtml(__('Requests')) ?></th>
+                </tr>
+            </thead>
+            <tbody>
+                <?php foreach ($report['page_classes'] as $row): ?>
+                    <tr>
+                        <td><?= $escaper->escapeHtml($row['page_class']) ?></td>
+                        <td><?= $escaper->escapeHtml(number_format($row['hits'])) ?></td>
+                    </tr>
+                <?php endforeach; ?>
+            </tbody>
+        </table>
+    <?php endif; ?>
+
+    <?php if ($report['top_urls'] !== []): ?>
+        <h2><?= $escaper->escapeHtml(__('Most fetched pages')) ?></h2>
+        <table class="data-grid">
+            <thead>
+                <tr>
+                    <th class="data-grid-th"><?= $escaper->escapeHtml(__('Crawler')) ?></th>
+                    <th class="data-grid-th"><?= $escaper->escapeHtml(__('Path')) ?></th>
+                    <th class="data-grid-th"><?= $escaper->escapeHtml(__('Requests')) ?></th>
+                </tr>
+            </thead>
+            <tbody>
+                <?php foreach ($report['top_urls'] as $row): ?>
+                    <tr>
+                        <td><?= $escaper->escapeHtml($row['crawler']) ?></td>
+                        <td><?= $escaper->escapeHtml($row['url_path']) ?></td>
+                        <td><?= $escaper->escapeHtml(number_format($row['hits'])) ?></td>
+                    </tr>
+                <?php endforeach; ?>
+            </tbody>
+        </table>
+    <?php endif; ?>
+
+    <h2><?= $escaper->escapeHtml(__('Shoppers from AI assistants')) ?></h2>
+    <?php if ($report['referrals'] === []): ?>
+        <p><?= $escaper->escapeHtml(__('No sessions arrived from an AI assistant in this window.')) ?></p>
+    <?php else: ?>
+        <table class="data-grid">
+            <thead>
+                <tr>
+                    <th class="data-grid-th"><?= $escaper->escapeHtml(__('Assistant')) ?></th>
+                    <th class="data-grid-th"><?= $escaper->escapeHtml(__('Sessions')) ?></th>
+                    <th class="data-grid-th"><?= $escaper->escapeHtml(__('Orders')) ?></th>
+                    <th class="data-grid-th"><?= $escaper->escapeHtml(__('Revenue')) ?></th>
+                </tr>
+            </thead>
+            <tbody>
+                <?php foreach ($report['referrals'] as $row): ?>
+                    <tr>
+                        <td><?= $escaper->escapeHtml($row['name']) ?></td>
+                        <td><?= (int) $row['sessions'] ?></td>
+                        <td><?= (int) $row['orders'] ?></td>
+                        <td><?= $escaper->escapeHtml(number_format((float) $row['revenue'], 2)) ?></td>
+                    </tr>
+                <?php endforeach; ?>
+            </tbody>
+        </table>
+    <?php endif; ?>
+</div>

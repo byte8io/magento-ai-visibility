@@ -1,0 +1,34 @@
+<?php
+/**
+ * Copyright © Byte8 Ltd. All rights reserved.
+ * See LICENSE.txt for license details.
+ */
+
+declare(strict_types=1);
+
+/** @var Magento\Framework\View\Element\Template $block */
+/** @var Magento\Framework\Escaper $escaper */
+/** @var Magento\Framework\View\Helper\SecureHtmlRenderer $secureRenderer */
+/** @var Byte8\AiVisibility\ViewModel\Beacon $viewModel */
+$viewModel = $block->getData('view_model');
+if (!$viewModel->isActive()) {
+    return;
+}
+$script = <<<JS
+(function () {
+    var ref = document.referrer || '';
+    if (!ref) { return; }
+    var hosts = {$viewModel->getHostsJson()};
+    var low = ref.toLowerCase().replace(/^https?:\/\//, '');
+    var hit = hosts.some(function (h) { return low.indexOf(h) === 0 || low.indexOf('.' + h) > -1 && low.indexOf('.' + h) < low.indexOf('/'); });
+    if (!hit) { return; }
+    try { if (sessionStorage.getItem('b8ai')) { return; } sessionStorage.setItem('b8ai', '1'); } catch (e) {}
+    var body = new FormData();
+    body.append('r', ref);
+    body.append('p', location.href);
+    if (navigator.sendBeacon) { navigator.sendBeacon('{$escaper->escapeJs($viewModel->getTrackUrl())}', body); }
+    else { fetch('{$escaper->escapeJs($viewModel->getTrackUrl())}', { method: 'POST', body: body, credentials: 'same-origin', keepalive: true }); }
+})();
+JS;
+?>
+<?= /* @noEscape */ $secureRenderer->renderTag('script', ['type' => 'text/javascript'], $script, false) ?>

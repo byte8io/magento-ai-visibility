@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright © Byte8 Ltd. All rights reserved.
+ * See LICENSE.txt for license details.
+ */
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceContainer name="content">
+            <block name="byte8_ai_visibility.report" template="Byte8_AiVisibility::report.phtml">
+                <arguments>
+                    <argument name="view_model" xsi:type="object">Byte8\AiVisibility\ViewModel\Report</argument>
+                </arguments>
+            </block>
+        </referenceContainer>
+    </body>
+</page>

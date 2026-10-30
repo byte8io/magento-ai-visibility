@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright © Byte8 Ltd. All rights reserved.
+ * See LICENSE.txt for license details.
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+        <add id="Byte8_AiVisibility::report" title="AI Visibility" translate="title" module="Byte8_AiVisibility" sortOrder="90" parent="Magento_Backend::marketing_seo" action="byte8ai/report/index" resource="Byte8_AiVisibility::report"/>
+    </menu>
+</config>
