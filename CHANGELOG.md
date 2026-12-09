@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.3](https://github.com/byte8io/magento-ai-visibility/compare/v0.1.2...v0.1.3) (2026-12-09)
+
+
+### Bug Fixes
+
+* count every request in the access log, not one per 64 KB ([f7f15a1](https://github.com/byte8io/magento-ai-visibility/commit/f7f15a159b815b957351b5902bf74f9b36d51764))
+
 ## [0.1.2](https://github.com/byte8io/magento-ai-visibility/compare/v0.1.1...v0.1.2) (2026-12-09)
 
 
