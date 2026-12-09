@@ -102,12 +102,21 @@ class AccessLogSource
         $limit = min($size, $offset + self::MAX_BYTES_PER_RUN);
         $position = $offset;
         while ($position < $limit) {
-            $line = $this->file->fileReadLine($handle, 65536);
-            if ($line === '' || $line === false) {
+            // Without a line ending the driver returns the whole 64 KB window as one
+            // "line", and only the first request in it would be counted.
+            $line = $this->file->fileReadLine($handle, 65536, "\n");
+            $after = (int) $this->file->fileTell($handle);
+            $consumed = $after - $position;
+            if ($consumed <= 0) {
                 break;
             }
-            $position += strlen($line);
-            $read += strlen($line);
+            if ($consumed === strlen($line) && $after >= $size) {
+                // The last line has no line break yet: the web server is still
+                // writing it. Leave it for the next run.
+                break;
+            }
+            $position = $after;
+            $read += $consumed;
             $parsed = $this->parser->parse($line);
             if ($parsed === null) {
                 continue;
