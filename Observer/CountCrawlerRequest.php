@@ -12,6 +12,7 @@ use Byte8\AiVisibility\Api\CrawlerRegistryInterface;
 use Byte8\AiVisibility\Model\Collector;
 use Byte8\AiVisibility\Model\Config;
 use Byte8\AiVisibility\Model\ResourceModel\Stats;
+use Magento\Framework\App\Request\Http as HttpRequest;
 use Magento\Framework\App\RequestInterface;
 use Magento\Framework\Event\Observer;
 use Magento\Framework\Event\ObserverInterface;
@@ -36,6 +37,9 @@ class CountCrawlerRequest implements ObserverInterface
 
     public function execute(Observer $observer): void
     {
+        if (!$this->request instanceof HttpRequest) {
+            return;
+        }
         try {
             $userAgent = (string) $this->request->getHeader('User-Agent');
             if ($userAgent === '' || !$this->collector->phpCountingActive()) {

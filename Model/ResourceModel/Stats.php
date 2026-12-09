@@ -117,6 +117,9 @@ class Stats
         );
     }
 
+    /**
+     * @return array<string, mixed>|null
+     */
     public function getState(string $key): ?array
     {
         $conn = $this->connection();
@@ -163,7 +166,7 @@ class Stats
             'store_id' => $storeId,
         ]);
 
-        return (int) $conn->lastInsertId($table);
+        return (int) $conn->fetchOne('SELECT LAST_INSERT_ID()');
     }
 
     public function attributeOrder(string $sessionHash, string $incrementId, float $grandTotal): void

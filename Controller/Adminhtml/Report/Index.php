@@ -11,7 +11,7 @@ namespace Byte8\AiVisibility\Controller\Adminhtml\Report;
 use Magento\Backend\App\Action;
 use Magento\Backend\App\Action\Context;
 use Magento\Framework\App\Action\HttpGetActionInterface;
-use Magento\Framework\View\Result\Page;
+use Magento\Backend\Model\View\Result\Page;
 use Magento\Framework\View\Result\PageFactory;
 
 class Index extends Action implements HttpGetActionInterface
@@ -27,6 +27,7 @@ class Index extends Action implements HttpGetActionInterface
 
     public function execute(): Page
     {
+        /** @var Page $page In the admin area the factory builds the backend page. */
         $page = $this->pageFactory->create();
         $page->setActiveMenu('Byte8_AiVisibility::report');
         $page->getConfig()->getTitle()->prepend((string) __('AI Visibility'));

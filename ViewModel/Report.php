@@ -14,6 +14,7 @@ use Magento\Framework\View\Element\Block\ArgumentInterface;
 
 class Report implements ArgumentInterface
 {
+    /** @var array<string, mixed>|null */
     private ?array $report = null;
 
     public function __construct(
@@ -29,6 +30,9 @@ class Report implements ArgumentInterface
         return in_array($days, [7, 30, 90], true) ? $days : 30;
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     public function getReport(): array
     {
         if ($this->report === null) {
