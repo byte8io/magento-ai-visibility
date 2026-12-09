@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.2](https://github.com/byte8io/magento-ai-visibility/compare/v0.1.1...v0.1.2) (2026-12-09)
+
+
+### Bug Fixes
+
+* list the supported PHP versions explicitly ([2cc45c5](https://github.com/byte8io/magento-ai-visibility/commit/2cc45c5d76e3660eb4bcf6fe1d8df0357510dd5e))
+
 ## [0.1.1](https://github.com/byte8io/magento-ai-visibility/compare/v0.1.0...v0.1.1) (2026-12-09)
 
 
