@@ -45,7 +45,7 @@ The crawler list lives in `etc/crawlers.json`. Pull requests adding or correctin
 
 ## Compatibility
 
-Magento Open Source / Adobe Commerce 2.4.x and Mage-OS 1.x–3.x, PHP 8.1+. No external PHP dependencies.
+Magento Open Source / Adobe Commerce 2.4.x and Mage-OS 1.x–3.x, PHP 8.2 to 8.5. No external PHP dependencies.
 
 ## License
 
