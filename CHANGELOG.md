@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.4](https://github.com/byte8io/magento-ai-visibility/compare/v0.1.3...v0.1.4) (2026-12-20)
+
+
+### Documentation
+
+* link Horizon, Pulsar and Byte8 ([a15a30b](https://github.com/byte8io/magento-ai-visibility/commit/a15a30bcfec0d9a48cf09988e4c01a02aa72d4f5))
+
 ## [0.1.3](https://github.com/byte8io/magento-ai-visibility/compare/v0.1.2...v0.1.3) (2026-12-09)
 
 
