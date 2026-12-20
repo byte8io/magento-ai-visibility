@@ -39,13 +39,18 @@ Then configure the data source under **Stores › Configuration › Byte8 › AI
 
 ## For other modules
 
-`Byte8\AiVisibility\Api\VisibilityReportInterface::getReport(int $days)` returns the same numbers the admin page shows (crawlers, daily series, page classes, top URLs, referrals). `Byte8\AiVisibility\Api\CrawlerRegistryInterface` exposes the crawler and referrer lists and the user-agent matcher. Byte8 Horizon and Byte8 Pulsar read these to show the data in their dashboards; anything else can too.
+`Byte8\AiVisibility\Api\VisibilityReportInterface::getReport(int $days)` returns the same numbers the admin page shows (crawlers, daily series, page classes, top URLs, referrals). `Byte8\AiVisibility\Api\CrawlerRegistryInterface` exposes the crawler and referrer lists and the user-agent matcher. [Byte8 Horizon](https://byte8.io/products/horizon) and [Byte8 Pulsar](https://byte8.io/products/pulsar) read these to show the data in their dashboards; anything else can too.
 
 The crawler list lives in `etc/crawlers.json`. Pull requests adding or correcting entries are welcome.
 
 ## Compatibility
 
 Magento Open Source / Adobe Commerce 2.4.x and Mage-OS 1.x–3.x, PHP 8.2 to 8.5. No external PHP dependencies.
+
+## About
+
+Built and maintained by [Byte8](https://byte8.io), makers of monitoring,
+deployment and integration tools for Magento, Adobe Commerce and Mage-OS.
 
 ## License
 
